@@ -1,0 +1,25 @@
+version: '3.8'
+
+services:
+  soccer_bot:
+    # Build using the Dockerfile in the current directory
+    build: .
+    
+    # The name you'll see when you run 'docker ps'
+    container_name: soccer_bot_container
+    
+    # Automatically restart if the bot crashes or the computer reboots
+    restart: unless-stopped
+    
+    # Load your DISCORD_TOKEN and other secrets from this file
+    env_file:
+      - .env
+    
+    # Syncs your local folder with the container folder
+    # This lets you edit code and see changes without rebuilding
+    volumes:
+      - .:/app
+    
+    # Prevents the container from closing immediately if there's no active process
+    tty: true
+    stdin_open: true
